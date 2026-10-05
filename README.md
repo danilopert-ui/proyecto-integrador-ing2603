@@ -1,129 +1,71 @@
-# Avance 1 — Análisis Exploratorio de Datos y Detección de Outliers
+# Proyecto Integrador — Estadística Aplicada al Análisis de Datos de Sistemas Electrónicos (ING-2603)
 
-**Materia:** Estadística Aplicada al Análisis de Datos de Sistemas Electrónicos (ING-2603)
-**Departamento:** Ingeniería Mecatrónica — Instituto Tecnológico Superior de la Región de los Llanos (TecNM)
-**Docente:** M.C. Jesús Leonel Arce Valdez
-**Integrantes:** _(completar)_
-**Fecha:** _(completar)_
+**Sistema:** fresadora industrial instrumentada (AI4I 2020 Predictive Maintenance Dataset)
+**Docente:** M.C. Jesús Leonel Arce Valdez — **Periodo:** agosto 2026 – enero 2027
+**Equipo XX:** _(completar integrantes)_
 
----
+Repositorio único del proyecto: cada avance se agrega sobre el anterior sin modificarlo,
+y cada entrega queda marcada con una etiqueta de versión en git.
 
-## 1. Qué hace este proyecto
+## 1. Cómo reproducir los resultados
 
-Carga un conjunto de datos de monitoreo de un sistema electrónico, lo depura y produce
-de forma reproducible:
-
-- Ficha de trazabilidad y metadatos de cada variable
-- Tabla descriptiva con media, mediana, desviación estándar, RIC y coeficiente de variación
-- Detección de valores atípicos por la regla de Tukey (1.5 × RIC y 3.0 × RIC), contrastada con puntaje z
-- Boxplots y gráficos de vallas en ggplot2
-- Contraste de los atípicos contra las variables físicas derivadas y las fallas registradas
-- QQ-plots normales, histogramas y pruebas de normalidad
-
-Todas las salidas se escriben en `output/`. Ningún resultado se produce a mano.
-
-## 2. Cómo reproducirlo
-
-1. Descargar el CSV del dataset y colocarlo en `data/raw/` sin modificarlo.
-   Por defecto se espera `ai4i2020.csv` (ver `data/raw/LEEME.txt`).
-2. Abrir `avance1-eda.Rproj` en RStudio. Esto fija el directorio de trabajo;
-   por eso todas las rutas usan `here::here()` y no rutas absolutas.
-3. En la consola de R:
+1. Abrir `proyecto-integrador.Rproj` en RStudio (fija el directorio raíz).
+2. Ejecutar en la consola el avance deseado:
 
 ```r
-source("R/run_all.R")
+source("R/run_all.R")                      # Avance 1: EDA y outliers
+source("R/Proyecto_Avance2_EquipoXX.R")    # Avance 2: inferencia y pruebas de hipótesis
 ```
 
-La primera ejecución instala los paquetes faltantes (`readr`, `dplyr`, `tidyr`,
-`ggplot2`, `here`, `knitr`). El proceso escribe
-las figuras en `output/figs/` y las tablas en `output/tables/`.
+Cada script instala los paquetes que falten la primera vez. Las salidas se regeneran
+completas en `output/` (Avance 1) y `output/avance2/` (Avance 2).
 
-### Para usar otro dataset
-
-Editar únicamente `config.R`: el nombre del archivo, los nombres de las
-variables numéricas y de la categórica, y la tabla `FICHA_METADATOS`.
-Los scripts validan que las variables declaradas existan y detienen la
-ejecución con un mensaje claro si no coinciden.
-
-## 3. Estructura
+## 2. Organización del repositorio
 
 ```
-avance1-eda/
-├── avance1-eda.Rproj          Proyecto de RStudio (fija el directorio raíz)
-├── README.md                  Este archivo
-├── config.R                   Único punto de configuración
-├── .gitignore
+proyecto-integrador-ing2603/
+├── proyecto-integrador.Rproj      Proyecto de RStudio
+├── README.md                      Esta bitácora
+├── CHANGELOG.md                   Registro de cambios por versión
+├── config.R                       Parámetros del Avance 1
 ├── data/
-│   ├── raw/                   Datos originales, solo lectura
-│   └── processed/             Datos depurados generados por los scripts
+│   ├── raw/ai4i2020.csv           Datos originales, solo lectura
+│   └── processed/                 Datos depurados (generados)
 ├── R/
-│   ├── 00_setup.R             Paquetes, tema gráfico y funciones auxiliares
-│   ├── 01_carga.R             Lectura del CSV y verificación de requisitos
-│   ├── 02_depuracion.R        Nombres, tipos, faltantes y duplicados
-│   ├── 03_descriptivos.R      Tabla resumen (media, mediana, sd, RIC, CV)
-│   ├── 04_outliers.R          Regla 1.5 × RIC, puntaje z y boxplots
-│   ├── 05_qqplots.R           QQ-plots y pruebas de normalidad
-│   ├── 06_validacion_fisica.R Contraste de atípicos contra fallas del sistema
-│   └── run_all.R              Ejecuta toda la canalización en orden
+│   ├── 00_setup.R … 06_*.R        Avance 1 (EDA, outliers, validación física)
+│   ├── run_all.R                  Ejecuta el Avance 1 completo
+│   └── Proyecto_Avance2_EquipoXX.R  Avance 2 (script autocontenido)
 ├── output/
-│   ├── figs/                  Figuras PNG a 300 dpi
-│   └── tables/                Tablas CSV y Markdown
+│   ├── figs/, tables/             Salidas del Avance 1 (generadas)
+│   └── avance2/figs, tables/      Salidas del Avance 2 (generadas)
 └── docs/
-    ├── ficha_metadatos.md     Ficha de trazabilidad en texto
-    └── reporte_avance1.docx   Reporte de avance (5 páginas)
+    ├── ficha_metadatos.md
+    ├── reporte_avance1.docx
+    └── Proyecto_Avance2_EquipoXX.docx
 ```
 
-## 4. Garantías de reproducibilidad
+## 3. Bitácora de trazabilidad
 
-| Mecanismo | Dónde |
+| Elemento | Control aplicado |
 |---|---|
-| Directorio raíz independiente de la máquina | `.Rproj` + `here::here()` |
-| Semilla fija para todo muestreo | `SEMILLA` en `config.R` |
-| Datos crudos nunca se sobrescriben | `data/raw/` solo se lee |
-| Parámetros en un solo archivo | `config.R` |
-| Versión de R y de paquetes registrada | `output/tables/99_sessionInfo.txt` |
-| Bitácora de origen del dataset | `output/tables/01_bitacora_carga.csv` |
+| Datos de entrada | `data/raw/ai4i2020.csv` sin modificar; ningún script escribe en `data/raw/`. Fuente: UCI id 601, DOI 10.24432/C5HS5C, CC BY 4.0 |
+| Semilla | `set.seed(2026)` en ambos avances; gobierna los submuestreos para Shapiro-Wilk |
+| Rutas | Relativas a la raíz del `.Rproj`; sin rutas absolutas |
+| Entorno | Versión de R y de cada paquete registrada en `*/99_sessionInfo.txt` en cada ejecución |
+| Versiones | Git; etiquetas `v1.0-avance1` y `v2.0-avance2` marcan cada entrega |
+| Salidas | No se versionan: son regenerables a partir de datos + código (ver `.gitignore`) |
 
-Para fijar también las versiones exactas de los paquetes:
+### Calidad de etiquetas detectada en el Avance 2
 
-```r
-install.packages("renv")
-renv::init()
-renv::snapshot()
+De 339 fallas registradas, 9 no tienen modo asignado y 23 tienen más de un modo; además,
+18 de las 19 banderas de falla aleatoria (RNF) aparecen con `Machine failure = 0`.
+Estos registros se excluyen solo del ANOVA por modo de falla (H3), y la decisión queda
+documentada en `output/avance2/tables/00_calidad_etiquetas.csv`.
+
+## 4. Control de versiones
+
+```bash
+git log --oneline --decorate     # historial
+git checkout v1.0-avance1        # estado exacto entregado en el Avance 1
+git checkout v2.0-avance2        # estado exacto entregado en el Avance 2
 ```
-
-Esto genera `renv.lock`, que debe incluirse en el .zip de entrega.
-
-## 5. Salidas generadas
-
-**Tablas** — `output/tables/`
-
-| Archivo | Contenido |
-|---|---|
-| `01_bitacora_carga.csv` | Origen, licencia, fecha y tamaño del dataset |
-| `02_diccionario_variables.csv` | Nombre original ↔ nombre normalizado |
-| `02_calidad_datos.csv` | Faltantes y valores distintos por columna |
-| `03_resumen_descriptivo.csv/.md` | Tabla principal del reporte |
-| `03_resumen_por_grupo.csv` | Descriptivos desagregados por categoría |
-| `03_frecuencias_categoricas.csv` | Distribución de la variable categórica |
-| `04_conteo_outliers.csv` | Vallas, conteos por RIC y por z |
-| `04_listado_atipicos.csv` | Registros atípicos con su puntaje z |
-| `04_comparacion_escenarios.csv` | Efecto de conservar vs. eliminar atípicos |
-| `05_pruebas_normalidad.csv/.md` | Shapiro-Wilk, asimetría y curtosis |
-| `06_umbrales_falla_deducidos.csv` | Reglas físicas deducidas vs. etiquetas de falla |
-| `06_atipicos_vs_fallas.csv` | Tasa de falla dentro y fuera de los atípicos |
-| `06_umbrales_falla_deducidos.csv` | Reglas físicas de falla deducidas de los datos |
-| `06_atipicos_vs_fallas.csv` | Tasa de falla dentro y fuera del conjunto atípico |
-| `99_sessionInfo.txt` | Entorno de ejecución |
-
-**Figuras** — `output/figs/`
-
-| Archivo | Contenido |
-|---|---|
-| `fig01_boxplot_variables.png` | Boxplots por variable |
-| `fig02_boxplot_por_categoria.png` | Boxplots segmentados por la categórica |
-| `fig03_vallas_tukey.png` | Lecturas contra las vallas internas |
-| `fig04_qqplots.png` | QQ-plots normales |
-| `fig05_histogramas.png` | Histogramas con densidad empírica |
-| `fig06_par_vs_velocidad.png` | Relación par–velocidad con atípicos resaltados |
-| `fig06_par_vs_velocidad.png` | Par contra velocidad con atípicos resaltados |
