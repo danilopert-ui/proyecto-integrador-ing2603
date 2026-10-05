@@ -1,0 +1,9 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/LEEME.txt
+output/figs/*.png
+output/tables/*.csv

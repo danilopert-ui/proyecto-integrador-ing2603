@@ -1,0 +1,13 @@
+Coloca aqui el archivo CSV original, SIN MODIFICAR.
+
+Dataset configurado por defecto:
+  AI4I 2020 Predictive Maintenance Dataset
+  UCI Machine Learning Repository, dataset id 601
+  https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+  Archivo esperado: ai4i2020.csv
+  Licencia: CC BY 4.0
+
+Regla del proyecto: data/raw/ es de solo lectura conceptualmente.
+Ningun script escribe en esta carpeta. Toda transformacion se guarda
+en data/processed/, de modo que el analisis siempre se puede reconstruir
+desde el archivo original.
