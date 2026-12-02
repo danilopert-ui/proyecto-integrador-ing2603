@@ -15,7 +15,13 @@ y cada entrega queda marcada con una etiqueta de versión en git.
 ```r
 source("R/run_all.R")                      # Avance 1: EDA y outliers
 source("R/Proyecto_Avance2_EquipoXX.R")    # Avance 2: inferencia y pruebas de hipótesis
+source("R/Proyecto_Final_EquipoXX.R")      # ENTREGA FINAL: U1 + U2 + U3 en un solo script
 ```
+
+**Para la entrega final y la defensa basta el último script**: integra la caracterización,
+la inferencia, el modelado predictivo y la propuesta de optimización, y regenera todas las
+tablas y figuras del reporte final en `output/final/` y los datos procesados en
+`data/processed/datos_procesados.csv` (tarda de 2 a 3 minutos).
 
 Cada script instala los paquetes que falten la primera vez. Las salidas se regeneran
 completas en `output/` (Avance 1) y `output/avance2/` (Avance 2).
@@ -34,10 +40,12 @@ proyecto-integrador-ing2603/
 ├── R/
 │   ├── 00_setup.R … 06_*.R        Avance 1 (EDA, outliers, validación física)
 │   ├── run_all.R                  Ejecuta el Avance 1 completo
-│   └── Proyecto_Avance2_EquipoXX.R  Avance 2 (script autocontenido)
+│   ├── Proyecto_Avance2_EquipoXX.R  Avance 2 (script autocontenido)
+│   └── Proyecto_Final_EquipoXX.R    Entrega final (U1 + U2 + U3)
 ├── output/
 │   ├── figs/, tables/             Salidas del Avance 1 (generadas)
-│   └── avance2/figs, tables/      Salidas del Avance 2 (generadas)
+│   ├── avance2/figs, tables/      Salidas del Avance 2 (generadas)
+│   └── final/figs, tables/        Salidas de la entrega final (generadas)
 └── docs/
     ├── ficha_metadatos.md
     ├── reporte_avance1.docx
@@ -52,7 +60,7 @@ proyecto-integrador-ing2603/
 | Semilla | `set.seed(2026)` en ambos avances; gobierna los submuestreos para Shapiro-Wilk |
 | Rutas | Relativas a la raíz del `.Rproj`; sin rutas absolutas |
 | Entorno | Versión de R y de cada paquete registrada en `*/99_sessionInfo.txt` en cada ejecución |
-| Versiones | Git; etiquetas `v1.0-avance1` y `v2.0-avance2` marcan cada entrega |
+| Versiones | Git; etiquetas `v1.0-avance1`, `v2.0-avance2` y `v3.0-final` marcan cada entrega |
 | Salidas | No se versionan: son regenerables a partir de datos + código (ver `.gitignore`) |
 
 ### Calidad de etiquetas detectada en el Avance 2
@@ -68,4 +76,5 @@ documentada en `output/avance2/tables/00_calidad_etiquetas.csv`.
 git log --oneline --decorate     # historial
 git checkout v1.0-avance1        # estado exacto entregado en el Avance 1
 git checkout v2.0-avance2        # estado exacto entregado en el Avance 2
+git checkout v3.0-final          # estado exacto de la entrega final
 ```

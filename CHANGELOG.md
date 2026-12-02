@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## v3.0-final — Entrega final del proyecto integrador
+
+- Nuevo script consolidado `R/Proyecto_Final_EquipoXX.R` con los cuatro bloques del reporte: caracterización (U1), inferencia (U2), modelado predictivo (U3) y propuesta de optimización.
+- Modelado: regresión lineal múltiple, regresión con término físico 1/ω, Random Forest y Gradient Boosting para el par; regresión logística, Random Forest y Gradient Boosting para la detección de fallas, con RMSE, MAE, R², AUC y F1.
+- Variables derivadas (potencia, ΔT, desgaste × par), prueba de eliminación de sensores y evaluación de umbrales de alerta.
+- Datos procesados versionados en `data/processed/datos_procesados.csv`.
+- Reporte final en `docs/`.
+
 ## v2.0-avance2 — Análisis inferencial y pruebas de hipótesis
 
 - Nuevo script autocontenido `R/Proyecto_Avance2_EquipoXX.R`.
