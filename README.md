@@ -3,6 +3,7 @@
 **Sistema:** fresadora industrial instrumentada (AI4I 2020 Predictive Maintenance Dataset)
 **Docente:** M.C. Jesús Leonel Arce Valdez — **Periodo:** agosto 2026 – enero 2027
 **Equipo XX:** _(completar integrantes)_
+**Repositorio:** https://github.com/danilopert-ui/proyecto-integrador-ing2603
 
 Repositorio único del proyecto: cada avance se agrega sobre el anterior sin modificarlo,
 y cada entrega queda marcada con una etiqueta de versión en git.
